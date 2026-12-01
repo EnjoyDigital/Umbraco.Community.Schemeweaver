@@ -2,7 +2,7 @@
   "name": "@umbraco-community/schemeweaver-mcp",
   "version": "1.8.0",
   "type": "module",
-  "description": "MCP server for Umbraco.Community.SchemeWeaver \u2014 lets AI assistants browse Schema.org types, inspect Umbraco content types, and create/verify schema mappings",
+  "description": "MCP server for Umbraco.Community.SchemeWeaver — lets AI assistants browse Schema.org types, inspect Umbraco content types, and create/verify schema mappings",
   "main": "dist/index.js",
   "exports": {
     ".": "./dist/index.js",
@@ -40,7 +40,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@umbraco-cms/mcp-server-sdk": "17.0.0-beta.28",
-    "dotenv": "^18.0.9",
+    "dotenv": "^18.0.10",
     "uuid": "^14.0.3",
     "yargs": "^18.2.0",
     "zod": "^4.6.7"
@@ -48,23 +48,36 @@
   "devDependencies": {
     "@jest/types": "^30.5.1",
     "@types/jest": "^30.0.0",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "@types/yargs": "^17.0.33",
     "jest": "^30.5.2",
-    "msw": "^3.0.3",
-    "orval": "^8.45.0",
-    "rimraf": "^6.0.1",
+    "msw": "^3.0.8",
+    "orval": "^8.49.0",
+    "rimraf": "^6.1.4",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "tsup": "^9.0.0",
     "typescript": "^5.8.3",
-    "undici": "^8.10.2"
+    "undici": "^8.13.1"
   },
   "overrides": {
     "tsup": {
       "esbuild": "^0.28.1"
     },
-    "@hono/node-server": "^2.0.5"
+    "@hono/node-server": "^2.0.5",
+    "@jest/reporters": {
+      "glob": "^14.0.6"
+    },
+    "jest-config": {
+      "glob": "^14.0.6"
+    },
+    "jest-runtime": {
+      "glob": "^14.0.6"
+    },
+    "test-exclude": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.1"
+    }
   },
   "scarf": {
     "enabled": false
