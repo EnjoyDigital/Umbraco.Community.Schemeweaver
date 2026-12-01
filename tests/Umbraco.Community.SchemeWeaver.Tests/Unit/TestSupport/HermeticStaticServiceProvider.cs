@@ -21,6 +21,18 @@ internal static class HermeticStaticServiceProvider
 {
     private static readonly object _gate = new();
 
+    /// <summary>
+    /// Installs the provider as soon as the test assembly loads. On Umbraco 17 the friendly
+    /// extensions' type initializer runs once per process and captures whatever
+    /// <see cref="StaticServiceProvider.Instance"/> holds at that moment; if the first test to
+    /// touch it is not one that calls <see cref="EnsureInstalled"/>, the initializer throws on a
+    /// null provider and every later media/Value test in the run fails with
+    /// TypeInitializationException (13 failures in the 17.21.0 release run). An integration host
+    /// booting later still replaces the instance with its own, exactly as before.
+    /// </summary>
+    [System.Runtime.CompilerServices.ModuleInitializer]
+    internal static void InstallAtAssemblyLoad() => EnsureInstalled();
+
     public static void EnsureInstalled()
     {
         lock (_gate)
