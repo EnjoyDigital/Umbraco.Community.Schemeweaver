@@ -100,6 +100,13 @@ public class SchemeWeaverWebApplicationFactory : WebApplicationFactory<Program>,
                 // the heuristic assertions see, and integration hosts make no network calls.
                 // (TypeSafeDecoratedHostFactory re-enables it with a canned in-process client.)
                 ["SchemeWeaver:TypeSafe:Enabled"] = "false",
+                // The SEO satellite grants its section to Administrators from an
+                // UmbracoApplicationStarted handler, i.e. a user-group write on a background
+                // thread while the first tests are already writing. On the shared cache the
+                // two deadlock on table locks: both sides sat for ~9m40s and then failed
+                // with "database table is locked" (CI, Umbraco 17 Deploy leg and Umbraco 18
+                // SEO API tests). Tests bypass authorization, so the grant is not needed here.
+                ["SchemeWeaver:Seo:GrantSectionToAdministrators"] = "false",
             });
         });
 
