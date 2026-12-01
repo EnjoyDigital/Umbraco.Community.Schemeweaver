@@ -19,18 +19,18 @@
   "devDependencies": {
     "@open-wc/testing": "^5.0.0",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "@umbraco-cms/backoffice": "18.0.0",
-    "@web/dev-server-esbuild": "^2.0.0",
-    "@web/dev-server-import-maps": "^0.3.0",
-    "@web/test-runner": "^1.0.0",
-    "@web/test-runner-playwright": "^1.0.0",
-    "dompurify": "^3.4.17",
-    "msw": "^3.0.3",
-    "tslib": "^2.6.2",
+    "@web/dev-server-esbuild": "^2.0.1",
+    "@web/dev-server-import-maps": "^0.3.1",
+    "@web/test-runner": "^1.0.1",
+    "@web/test-runner-playwright": "^1.0.2",
+    "dompurify": "^3.5.0",
+    "msw": "^3.0.8",
+    "tslib": "^2.9.1",
     "typescript": "^5.3.3",
-    "vite": "^8.3.5",
-    "@playwright/test": "^1.64.1"
+    "vite": "^8.4.0",
+    "@playwright/test": "^1.65.1"
   },
   "overrides": {
     "monaco-editor": {
@@ -38,6 +38,9 @@
     },
     "@hey-api/json-schema-ref-parser": {
       "js-yaml": "^4.3.2"
+    },
+    "@hey-api/shared": {
+      "cross-spawn": "^7.1.0"
     }
   },
   "msw": {
