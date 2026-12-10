@@ -8,7 +8,7 @@ name: Release to NuGet
 # Trigger by pushing a tag like `v18.0.0`, or by dispatching manually from the
 # Actions tab. The trigger is only a trigger — the packed version comes from
 # $(SchemeWeaverPackageVersion) in Directory.Build.props, major-aligned per leg
-# (17.x for the Umbraco 17 build, 18.x for the Umbraco 18 build), so both ship as
+# (17.x / 18.x / 19.x for the Umbraco 17 / 18 / 19 builds), so all ship as
 # stable and NuGet auto-selects the right one per consumer. Each leg also publishes
 # its OWN GitHub release (v17.x and v18.x) with its own packages, so both lines are
 # visible in the Releases section.
@@ -33,7 +33,7 @@ jobs:
       fail-fast: false
       matrix:
         # One source tree, packed per Umbraco major (see Directory.Build.props).
-        umbraco: ['17', '18']
+        umbraco: ['17', '18', '19']
     steps:
       - uses: actions/checkout@v7
 
@@ -44,7 +44,10 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          # Umbraco 17/18 run on .NET 10, Umbraco 19 on .NET 11: install both runtimes.
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: Setup Node.js
         uses: actions/setup-node@v7

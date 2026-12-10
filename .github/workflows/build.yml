@@ -141,14 +141,17 @@ jobs:
       fail-fast: false
       matrix:
         # One source tree, compiled per Umbraco major (see Directory.Build.props).
-        umbraco: ['17', '18']
+        umbraco: ['17', '18', '19']
     steps:
       - uses: actions/checkout@v7
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          # Umbraco 17/18 run on .NET 10, Umbraco 19 on .NET 11: install both runtimes.
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: Setup Node.js
         uses: actions/setup-node@v7

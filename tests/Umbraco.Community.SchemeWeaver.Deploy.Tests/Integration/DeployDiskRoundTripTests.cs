@@ -203,10 +203,16 @@ public class DeployDiskRoundTripTests : UmbracoIntegrationTestBase
             .GetConnector(SchemeWeaverDeployConstants.MappingUdiEntityType);
         connector.Should().BeOfType<SchemaMappingServiceConnector>();
 
+#if UMBRACO19
+        // ...and the composer contributed the disk entity type through Deploy 19's options.
+        Factory.Services.GetRequiredService<Microsoft.Extensions.Options.IOptionsMonitor<Umbraco.Deploy.Infrastructure.DeployEntityTypesOptions>>()
+            .CurrentValue.DiskEntityTypes.Should().Contain(SchemeWeaverDeployConstants.MappingUdiEntityType);
+#else
         // ...and the startup handler already registered the disk entity type
         // (a second registration reports "not added").
         diskEntityService!.RegisterDiskEntityType(SchemeWeaverDeployConstants.MappingUdiEntityType)
             .Should().BeFalse("the startup handler registered the entity type at boot");
+#endif
     }
 
     [Fact]

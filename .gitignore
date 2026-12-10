@@ -91,6 +91,7 @@ eval/.key
 appsettings-schema.Umbraco.Deploy.json
 appsettings-schema.Umbraco.Licenses.json
 appsettings-schema.usync.json
+appsettings-schema.Umbraco.Cms.Search.Examine.json
 TriggerDeploy.ps1
 
 # Local secrets (TypeSafe API key for the eval harness) — never commit
