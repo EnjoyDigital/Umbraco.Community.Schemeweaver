@@ -11,7 +11,7 @@ working alongside it on the same mappings.
 
 ## Requirements
 
-- Umbraco 17.4+ or 18.x on .NET 10
+- Umbraco 17.4+ or 18.x on .NET 10, or Umbraco 19.x on .NET 11
 - `Umbraco.Community.SchemeWeaver` (installed automatically as a dependency)
 
 ## Getting started

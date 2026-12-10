@@ -10,9 +10,9 @@ If the AI package is not installed, SchemeWeaver works exactly as before: the he
 
 | Requirement | Version |
 |---|---|
-| Umbraco | **17 and 18**: the AI satellite's version tracks the Umbraco major (17.x for Umbraco 17, 18.x for Umbraco 18) and pulls the matching major-aligned Umbraco.AI line |
+| Umbraco | **17, 18 and 19**: the AI satellite's version tracks the Umbraco major (17.x for Umbraco 17, 18.x for Umbraco 18, 19.x for Umbraco 19) and pulls the matching major-aligned Umbraco.AI line |
 | Umbraco.Community.SchemeWeaver | Same version as the AI package |
-| Umbraco.AI | Major-aligned with your Umbraco: `[17.0.0, 18.0.0)` on Umbraco 17, `[18.0.0, 19.0.0)` on Umbraco 18 (pulled automatically as a dependency) |
+| Umbraco.AI | Major-aligned with your Umbraco: `[17.0.0, 18.0.0)` on Umbraco 17, `[18.0.0, 19.0.0)` on Umbraco 18, `[19.0.0, 20.0.0)` on Umbraco 19 (pulled automatically as a dependency) |
 | A configured AI chat provider | e.g. Anthropic or Azure OpenAI, via the matching Umbraco.AI provider package |
 
 The AI package depends on `IAIChatService` from `Umbraco.AI.Core.Chat`. You must have a chat **connection and profile** configured in your Umbraco instance for AI features to work (see Installation below). Refer to the [Umbraco.AI documentation](https://docs.umbraco.com/umbraco-ai) for provider setup.

@@ -11,9 +11,9 @@ SchemeWeaver provides an optional uSync addon package that serializes schema map
 | Requirement | Version |
 |---|---|
 | Umbraco.Community.SchemeWeaver | Same major-aligned version as the uSync addon |
-| uSync | 17.x (on Umbraco 17) or 18.x (on Umbraco 18) |
+| uSync | 17.x (on Umbraco 17), 18.x (on Umbraco 18) or 19.x (on Umbraco 19) |
 
-The addon ships one stable build per Umbraco major, matching the main package: the Umbraco 17 build depends on uSync 17.x, the Umbraco 18 build on uSync 18.x. NuGet selects the build matching your Umbraco major automatically.
+The addon ships one stable build per Umbraco major, matching the main package: the Umbraco 17 build depends on uSync 17.x, the Umbraco 18 build on uSync 18.x, the Umbraco 19 build on uSync 19.x. NuGet selects the build matching your Umbraco major automatically.
 
 ## Installation
 

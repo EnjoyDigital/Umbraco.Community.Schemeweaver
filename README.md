@@ -35,8 +35,8 @@ You get a document-type editor UI for configuring mappings, an auto-mapper that 
 
 ## Requirements
 
-- Umbraco 17.4+ or 18
-- .NET 10
+- Umbraco 17.4+, 18 or 19
+- .NET 10 (Umbraco 17 and 18) or .NET 11 (Umbraco 19)
 
 ## Installation
 
@@ -46,16 +46,17 @@ dotnet add package Umbraco.Community.SchemeWeaver
 
 No configuration needed: the package registers its services, creates its database tables on first run, and adds the backoffice UI automatically.
 
-### Umbraco 17 vs 18
+### Umbraco 17, 18 and 19
 
-Umbraco 18 made a binary-breaking change to `IPublishedContent`, so one assembly cannot serve both majors. SchemeWeaver therefore ships **one stable package per Umbraco major**, with the version's major tracking the CMS major, exactly like uSync:
+Umbraco 18 made a binary-breaking change to `IPublishedContent`, and Umbraco 19 moved to .NET 11, so one assembly cannot serve every major. SchemeWeaver therefore ships **one stable package per Umbraco major**, with the version's major tracking the CMS major, exactly like uSync:
 
 | Umbraco | SchemeWeaver | Install |
 |---|---|---|
 | 17 | `17.x` | `dotnet add package Umbraco.Community.SchemeWeaver` |
 | 18 | `18.x` | `dotnet add package Umbraco.Community.SchemeWeaver` |
+| 19 | `19.x` | `dotnet add package Umbraco.Community.SchemeWeaver` |
 
-The command is identical for both: each build's Umbraco dependency range is mutually exclusive (`[17.4.0, 18.0.0)` vs `[18.0.0, 19.0.0)`), so NuGet resolves the right build for your project automatically, no `--prerelease` needed. (The Umbraco 17 build requires 17.4+, where the JSON-Schema services SchemeWeaver uses for value-schema awareness landed; 17.0–17.3 sites should stay on SchemeWeaver 17.8.x.)
+The command is identical for all three: each build's Umbraco dependency range is mutually exclusive (`[17.4.0, 18.0.0)`, `[18.0.0, 19.0.0)` and `[19.0.0, 20.0.0)`), so NuGet resolves the right build for your project automatically, no `--prerelease` needed. (The Umbraco 17 build requires 17.4+, where the JSON-Schema services SchemeWeaver uses for value-schema awareness landed; 17.0–17.3 sites should stay on SchemeWeaver 17.8.x.)
 
 To sync mappings between environments, add the optional [uSync](https://jumoo.co.uk/usync/) addon (`dotnet add package Umbraco.Community.SchemeWeaver.uSync`), which follows the same major-aligned scheme. See [uSync Integration](docs/usync.md).
 

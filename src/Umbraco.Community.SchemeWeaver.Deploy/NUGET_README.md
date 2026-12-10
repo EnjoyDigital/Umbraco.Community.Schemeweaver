@@ -10,7 +10,7 @@ This is the Deploy equivalent of the [uSync addon](https://www.nuget.org/package
 
 - **Umbraco Deploy OnPrem or Umbraco Cloud** on the host site (a paid, separately installed Umbraco product — this addon does not include it). Without it, the addon logs a single startup warning and stays inactive; it never breaks your site.
 - `Umbraco.Community.SchemeWeaver` at the matching major-aligned version (installed automatically as a dependency).
-- Versioning follows the CMS major: install `17.x` on Umbraco 17, `18.x` on Umbraco 18 — NuGet resolves the right build automatically.
+- Versioning follows the CMS major: install `17.x` on Umbraco 17, `18.x` on Umbraco 18, `19.x` on Umbraco 19 — NuGet resolves the right build automatically.
 
 ## Getting started
 

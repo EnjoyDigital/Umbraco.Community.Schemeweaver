@@ -8,7 +8,7 @@ Get SchemeWeaver installed, rendering, and emitting a full JSON-LD graph in abou
 dotnet add package Umbraco.Community.SchemeWeaver
 ```
 
-NuGet resolves the right package line for your site automatically: 17.x targets Umbraco 17, 18.x targets Umbraco 18. See the [README](../README.md#umbraco-17-vs-18) for the compatibility matrix. On first run SchemeWeaver creates its two database tables via a standard migration and registers the backoffice UI; there is nothing to configure up front.
+NuGet resolves the right package line for your site automatically: 17.x targets Umbraco 17, 18.x targets Umbraco 18, 19.x targets Umbraco 19. See the [README](../README.md#umbraco-17-18-and-19) for the compatibility matrix. On first run SchemeWeaver creates its two database tables via a standard migration and registers the backoffice UI; there is nothing to configure up front.
 
 ## 2. Render the tag helper
 
