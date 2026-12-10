@@ -38033,8 +38033,8 @@ function formatToolTable(summaries) {
 }
 init_tool_filter();
 function generateContextFile(collections2, options) {
-  const serverName = options?.serverName;
-  const serverVersion = options?.serverVersion;
+  const serverName = options?.serverName ?? "Umbraco MCP Server";
+  const serverVersion = options?.serverVersion ?? "unknown";
   const lines = [
     `# ${serverName} Context`,
     "",
