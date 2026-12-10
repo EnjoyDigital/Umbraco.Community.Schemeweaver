@@ -292,7 +292,7 @@ internal sealed class CrossNodeBinder
 
     private static bool IsUrlSource(NeighbourProperty source)
         => string.Equals(source.Alias, SchemeWeaverConstants.BuiltInProperties.Url, StringComparison.OrdinalIgnoreCase)
-           || string.Equals(source.EditorAlias, MultiUrlPickerEditor, StringComparison.OrdinalIgnoreCase);
+           || string.Equals(SchemeWeaverConstants.PropertyEditors.CanonicalEditorAlias(source.EditorAlias), MultiUrlPickerEditor, StringComparison.OrdinalIgnoreCase);
 
     private static bool IsNumberSource(NeighbourProperty source)
         => string.Equals(source.EditorAlias, IntegerEditor, StringComparison.OrdinalIgnoreCase)

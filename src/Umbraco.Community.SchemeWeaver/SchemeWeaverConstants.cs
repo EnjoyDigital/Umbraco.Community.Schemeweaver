@@ -69,7 +69,11 @@ public static class SchemeWeaverConstants
         public static readonly HashSet<string> MediaPickerAliases = new(StringComparer.OrdinalIgnoreCase)
         {
             "Umbraco.MediaPicker3",
-            "Umbraco.MediaPicker"
+            "Umbraco.MediaPicker",
+            // Umbraco 19 splits the media picker into single/multiple editors and migrates
+            // single-item MediaPicker3 data types onto Umbraco.MediaPicker.Single.
+            "Umbraco.MediaPicker.Single",
+            "Umbraco.MultipleMediaPicker"
         };
 
         /// <summary>
@@ -82,7 +86,9 @@ public static class SchemeWeaverConstants
         public static readonly HashSet<string> ContentPickerAliases = new(StringComparer.OrdinalIgnoreCase)
         {
             "Umbraco.ContentPicker",
-            "Umbraco.MultiNodeTreePicker"
+            "Umbraco.MultiNodeTreePicker",
+            // Umbraco 19's multiple document picker (same IEnumerable<IPublishedContent> value).
+            "Umbraco.DocumentPicker.Multiple"
         };
 
         /// <summary>
@@ -113,6 +119,42 @@ public static class SchemeWeaverConstants
                 "Umbraco.TextArea"
             }),
             StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Umbraco 19 split several editors into single/multiple variants and typed labels, and its
+        /// upgrade migrates existing data types onto the new aliases (a single-item MediaPicker3
+        /// becomes <c>Umbraco.MediaPicker.Single</c>, a single-select dropdown
+        /// <c>Umbraco.DropDown.Single</c>, a label <c>Umbraco.Label.DateTime</c>, and so on). Each
+        /// new alias maps to the pre-19 family alias that SchemeWeaver's resolvers, auto-mapper and
+        /// satellites key on, so a site upgraded to 19 keeps resolving the same values. Plain
+        /// strings: inert on Umbraco 17/18, where these aliases never occur.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, string> EditorAliasFamilies =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["Umbraco.MediaPicker.Single"] = "Umbraco.MediaPicker3",
+                ["Umbraco.MultipleMediaPicker"] = "Umbraco.MediaPicker3",
+                ["Umbraco.DocumentPicker.Multiple"] = "Umbraco.MultiNodeTreePicker",
+                ["Umbraco.MemberPicker.Multiple"] = "Umbraco.MemberPicker",
+                ["Umbraco.DropDown.Single"] = "Umbraco.DropDown.Flexible",
+                ["Umbraco.UrlPicker.Single"] = "Umbraco.MultiUrlPicker",
+                ["Umbraco.Slider.Range"] = "Umbraco.Slider",
+                ["Umbraco.Label.Text"] = "Umbraco.Label",
+                ["Umbraco.Label.Integer"] = "Umbraco.Label",
+                ["Umbraco.Label.BigInt"] = "Umbraco.Label",
+                ["Umbraco.Label.Decimal"] = "Umbraco.Label",
+                ["Umbraco.Label.DateTime"] = "Umbraco.Label",
+                ["Umbraco.Label.Time"] = "Umbraco.Label",
+            };
+
+        /// <summary>
+        /// The pre-Umbraco-19 family alias for <paramref name="editorAlias"/> (see
+        /// <see cref="EditorAliasFamilies"/>), or the alias unchanged when it is not a 19 variant.
+        /// </summary>
+        public static string? CanonicalEditorAlias(string? editorAlias) =>
+            editorAlias is not null && EditorAliasFamilies.TryGetValue(editorAlias, out var family)
+                ? family
+                : editorAlias;
     }
 
     /// <summary>

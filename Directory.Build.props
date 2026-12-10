@@ -15,6 +15,7 @@
 
       dotnet build                     -> targets Umbraco 18 (default below)
       dotnet build -p:UmbracoMajor=17  -> targets Umbraco 17
+      dotnet build -p:UmbracoMajor=19  -> targets Umbraco 19 (net11.0)
 
     Everything version-specific is derived from $(UmbracoMajor); no project hard-
     codes an Umbraco version. UMBRACO18 is defined for the 18 build so source can
@@ -30,6 +31,11 @@
   -->
   <PropertyGroup>
     <UmbracoMajor Condition="'$(UmbracoMajor)' == ''">18</UmbracoMajor>
+    <!-- Umbraco 17 and 18 run on .NET 10; Umbraco 19 moved to .NET 11 (its assemblies
+         target net11.0 only), so the target framework is per-leg too, along with the
+         ASP.NET Core test-host package that must match the runtime. -->
+    <SchemeWeaverTargetFramework>net10.0</SchemeWeaverTargetFramework>
+    <SchemeWeaverAspNetCoreTestingVersion>10.0.0</SchemeWeaverAspNetCoreTestingVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(UmbracoMajor)' == '17'">
@@ -108,5 +114,25 @@
          resolves one of the two per consumer. -->
     <SchemeWeaverPackageVersion>18.16.0</SchemeWeaverPackageVersion>
     <DefineConstants>$(DefineConstants);UMBRACO18</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(UmbracoMajor)' == '19'">
+    <!-- Umbraco 19 is GA (19.0.0, 2026-12-10) and targets .NET 11. -->
+    <SchemeWeaverTargetFramework>net11.0</SchemeWeaverTargetFramework>
+    <SchemeWeaverAspNetCoreTestingVersion>11.0.0</SchemeWeaverAspNetCoreTestingVersion>
+    <SchemeWeaverUmbracoCmsRange>[19.0.0, 20.0.0)</SchemeWeaverUmbracoCmsRange>
+    <SchemeWeaverUmbracoCmsHost>19.0.0</SchemeWeaverUmbracoCmsHost>
+    <SchemeWeaverUSyncVersion>19.0.0</SchemeWeaverUSyncVersion>
+    <SchemeWeaverUmbracoDeployRange>[19.0.0, 20.0.0)</SchemeWeaverUmbracoDeployRange>
+    <SchemeWeaverUmbracoDeployHost>19.0.0</SchemeWeaverUmbracoDeployHost>
+    <SchemeWeaverUmbracoAiRange>[19.0.0, 20.0.0)</SchemeWeaverUmbracoAiRange>
+    <SchemeWeaverUmbracoAiHost>19.0.0</SchemeWeaverUmbracoAiHost>
+    <SchemeWeaverUmbracoAiAnthropicHost>19.0.0</SchemeWeaverUmbracoAiAnthropicHost>
+    <!-- First release of the Umbraco 19 line; same feature set as 17.21.0 / 18.16.0.
+         Its [19.0.0, 20.0.0) range is mutually exclusive with the 17 and 18 legs. -->
+    <SchemeWeaverPackageVersion>19.0.0</SchemeWeaverPackageVersion>
+    <!-- UMBRACO18 means "Umbraco 18 or later" (the IPublishedElement-era APIs);
+         UMBRACO19 is for anything that differs on 19 specifically. -->
+    <DefineConstants>$(DefineConstants);UMBRACO18;UMBRACO19</DefineConstants>
   </PropertyGroup>
 </Project>

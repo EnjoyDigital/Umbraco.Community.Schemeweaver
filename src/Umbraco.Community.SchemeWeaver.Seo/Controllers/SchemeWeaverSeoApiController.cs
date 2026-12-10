@@ -428,7 +428,9 @@ public class SchemeWeaverSeoApiController : ControllerBase
     {
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var property in contentType.CompositionPropertyTypes)
-            map[property.Alias] = property.PropertyEditorAlias;
+            // Umbraco 19 variant aliases (Umbraco.MediaPicker.Single, ...) fold into the family the
+            // catalogue's accepted-editor lists name.
+            map[property.Alias] = SchemeWeaverConstants.PropertyEditors.CanonicalEditorAlias(property.PropertyEditorAlias) ?? property.PropertyEditorAlias;
         foreach (var builtIn in SchemeWeaverConstants.BuiltInProperties.All)
             map[builtIn.Alias] = builtIn.EditorAlias;
         return map;

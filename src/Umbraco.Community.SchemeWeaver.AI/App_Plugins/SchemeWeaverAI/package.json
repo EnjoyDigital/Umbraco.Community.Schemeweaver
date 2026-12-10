@@ -18,20 +18,23 @@
   "author": "Enjoy Digital",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@umbraco-cms/backoffice": "18.0.0",
-    "typescript": "^5.3.3",
-    "vite": "^8.4.0"
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
   },
   "overrides": {
     "monaco-editor": {
-      "dompurify": "^3.4.13"
+      "dompurify": "^3.5.1"
     },
     "@hey-api/json-schema-ref-parser": {
       "js-yaml": "^4.3.2"
     },
     "@hey-api/shared": {
       "cross-spawn": "^7.1.0"
+    },
+    "@umbraco-cms/backoffice": {
+      "dompurify": "^3.5.1"
     }
   }
 }

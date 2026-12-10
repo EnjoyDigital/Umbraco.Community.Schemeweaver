@@ -631,6 +631,8 @@ internal sealed class ContentTypeNeighbourhood
 
     private static Bucket? Classify(string editor)
     {
+        // Fold Umbraco 19's variant aliases (MediaPicker.Single, Label.DateTime, ...) into their family.
+        editor = Editors.CanonicalEditorAlias(editor) ?? editor;
         if (Editors.BlockEditorAliases.Contains(editor) || Editors.ContentPickerAliases.Contains(editor))
             return null;
         if (string.Equals(editor, LabelEditor, StringComparison.OrdinalIgnoreCase))

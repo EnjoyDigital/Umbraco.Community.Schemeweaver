@@ -39,7 +39,7 @@ Choose TypeSafe when you want better-than-heuristic suggestions without adopting
 
 | Requirement | Version |
 |---|---|
-| Umbraco | **17 and 18**: the satellite's version tracks the Umbraco major (17.x for Umbraco 17, 18.x for Umbraco 18) |
+| Umbraco | **17, 18 and 19**: the satellite's version tracks the Umbraco major (17.x for Umbraco 17, 18.x for Umbraco 18, 19.x for Umbraco 19) |
 | Umbraco.Community.SchemeWeaver | Same version as the TypeSafe package |
 | A TypeSafe API key | From [typesafe.ai](https://typesafe.ai) |
 

@@ -37,14 +37,43 @@ public class DeployWebApplicationFactory : SchemeWeaverWebApplicationFactory
 
         builder.ConfigureTestServices(services =>
         {
+#if UMBRACO19
+            // Deploy 19 no longer ships NullLicensing. ILicensing (IsValid/Status) is still
+            // internal, so stand in an always-valid DispatchProxy, which can implement
+            // non-public interfaces. Test-only, exactly like NullLicensing before it.
+            var licensingInterface = typeof(ArtifactExportProgress).Assembly
+                .GetType("Umbraco.Deploy.Core.ILicensing", throwOnError: true)!;
+            var alwaysValid = System.Reflection.DispatchProxy.Create(licensingInterface, typeof(AlwaysValidLicensingProxy));
+
+            services.RemoveAll(licensingInterface);
+            services.Add(ServiceDescriptor.Singleton(licensingInterface, alwaysValid));
+#else
             var licensingInterface = typeof(NullLicensing).GetInterfaces()
                 .Single(i => i.Name == "ILicensing");
 
             services.RemoveAll(licensingInterface);
             services.Add(ServiceDescriptor.Singleton(licensingInterface, new NullLicensing()));
+#endif
         });
     }
 }
+
+#if UMBRACO19
+/// <summary>
+/// Always-valid stand-in for Deploy 19's internal <c>ILicensing</c> (the role
+/// <c>NullLicensing</c> played up to Deploy 18). Test-only.
+/// </summary>
+public class AlwaysValidLicensingProxy : System.Reflection.DispatchProxy
+{
+    protected override object? Invoke(System.Reflection.MethodInfo? targetMethod, object?[]? args) =>
+        targetMethod?.Name switch
+        {
+            "IsValid" => (bool?)true,
+            "get_Status" => "Valid (SchemeWeaver test licensing)",
+            _ => targetMethod?.ReturnType is { IsValueType: true } t ? Activator.CreateInstance(t) : null,
+        };
+}
+#endif
 
 [Xunit.CollectionDefinition(Name)]
 public class SchemeWeaverDeployIntegrationCollection : Xunit.ICollectionFixture<DeployWebApplicationFactory>

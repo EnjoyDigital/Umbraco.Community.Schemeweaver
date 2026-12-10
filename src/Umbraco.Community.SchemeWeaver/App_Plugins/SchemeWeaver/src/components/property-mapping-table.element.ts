@@ -135,15 +135,22 @@ export interface PropertyMappingRow {
 /** Map of complex editor aliases to their display badge labels */
 const EDITOR_BADGE_MAP: Record<string, string> = {
   'Umbraco.MediaPicker3': 'schemeWeaver_mediaPicker',
+  // Umbraco 19 split the media picker; single-item MediaPicker3 data types migrate to this alias.
+  'Umbraco.MediaPicker.Single': 'schemeWeaver_mediaPicker',
+  'Umbraco.MultipleMediaPicker': 'schemeWeaver_mediaPicker',
   'Umbraco.BlockList': 'schemeWeaver_blockList',
   'Umbraco.BlockGrid': 'schemeWeaver_blockGrid',
   'Umbraco.ContentPicker': 'schemeWeaver_contentPicker',
   'Umbraco.MultiNodeTreePicker': 'schemeWeaver_multiNodePicker',
+  'Umbraco.DocumentPicker.Multiple': 'schemeWeaver_multiNodePicker',
   'Umbraco.RichText': 'schemeWeaver_richText',
 };
 
 /** Editors whose value is picked content — these rows offer the picked-item mode block. */
-const PICKER_EDITOR_ALIASES = ['Umbraco.ContentPicker', 'Umbraco.MultiNodeTreePicker'];
+const PICKER_EDITOR_ALIASES = ['Umbraco.ContentPicker', 'Umbraco.MultiNodeTreePicker', 'Umbraco.DocumentPicker.Multiple'];
+
+/** Media picker editors, including Umbraco 19's single/multiple split. */
+const MEDIA_PICKER_EDITOR_ALIASES = ['Umbraco.MediaPicker3', 'Umbraco.MediaPicker.Single', 'Umbraco.MultipleMediaPicker'];
 
 /** How a picked-content row renders its value(s). Derived from row state, never persisted. */
 type PickerMode = 'name' | 'wholeItem' | 'property' | 'pickedObject';
@@ -835,7 +842,7 @@ export class PropertyMappingTableElement extends UmbLitElement {
       return this._renderSourceContentTypeInput(mapping, index);
     }
 
-    const isMediaPicker = mapping.editorAlias === 'Umbraco.MediaPicker3';
+    const isMediaPicker = MEDIA_PICKER_EDITOR_ALIASES.includes(mapping.editorAlias);
     const isPicker = PICKER_EDITOR_ALIASES.includes(mapping.editorAlias);
 
     return html`

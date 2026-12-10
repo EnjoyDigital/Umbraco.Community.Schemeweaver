@@ -36923,7 +36923,7 @@ var EMPTY_COMPLETION_RESULT = {
 
 // package.json
 var package_default = {
-  version: "1.9.0"};
+  version: "1.9.1"};
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
@@ -38033,8 +38033,8 @@ function formatToolTable(summaries) {
 }
 init_tool_filter();
 function generateContextFile(collections2, options) {
-  const serverName = options?.serverName;
-  const serverVersion = options?.serverVersion;
+  const serverName = options?.serverName ?? "Umbraco MCP Server";
+  const serverVersion = options?.serverVersion ?? "unknown";
   const lines = [
     `# ${serverName} Context`,
     "",

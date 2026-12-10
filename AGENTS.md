@@ -4,7 +4,7 @@ Instructions for coding agents (Claude Code, Codex, Copilot, Cursor and friends)
 
 ## Project Overview
 
-Umbraco community package that maps Content Types to Schema.org types and generates JSON-LD structured data. Built for Umbraco 17 & 18 on .NET 10 with a Lit web components backoffice UI.
+Umbraco community package that maps Content Types to Schema.org types and generates JSON-LD structured data. Built for Umbraco 17 & 18 on .NET 10 and Umbraco 19 on .NET 11 with a Lit web components backoffice UI.
 
 ## Build & Test Commands
 
@@ -77,7 +77,7 @@ It is also distributed as a **Claude Code plugin**: the repo-root `.claude-plugi
   disk pipeline licence-free via Deploy's public `NullLicensing`. TestHost gets Deploy only
   via `dotnet run -p:SchemeWeaverIncludeDeploy=true` (run `dotnet clean` when toggling).
 - **AI satellite** (`src/Umbraco.Community.SchemeWeaver.AI/`) — AI-powered schema mapping
-  via Umbraco.AI. Ships per-major like the rest of the suite (17.x / 18.x via
+  via Umbraco.AI. Ships per-major like the rest of the suite (17.x / 18.x / 19.x via
   `-p:UmbracoMajor`). Depends on the umbrella `Umbraco.AI` package (never a provider);
   per-leg versions come from the `SchemeWeaverUmbracoAi*` properties in
   Directory.Build.props. The TestHost includes it for both majors with the Anthropic

@@ -13,7 +13,7 @@ Where SchemeWeaver's built-in auto-mapper matches property names heuristically, 
 
 ## Requirements
 
-- **Umbraco 17 or 18**: install the package version matching your Umbraco major (17.x for Umbraco 17, 18.x for Umbraco 18).
+- **Umbraco 17, 18 or 19**: install the package version matching your Umbraco major (17.x for Umbraco 17, 18.x for Umbraco 18, 19.x for Umbraco 19).
 - **Umbraco.Community.SchemeWeaver** at the same version as this package.
 - A **TypeSafe API key**, supplied via `dotnet user-secrets set "SchemeWeaver:TypeSafe:ApiKey" "..."` or the `SchemeWeaver__TypeSafe__ApiKey` environment variable (never appsettings).
 

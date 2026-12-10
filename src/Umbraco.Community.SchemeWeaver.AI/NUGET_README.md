@@ -11,7 +11,7 @@ Where SchemeWeaver's built-in auto-mapper matches property names heuristically, 
 
 ## Requirements
 
-- **Umbraco 17 or 18** — install the package version matching your Umbraco major (17.x for Umbraco 17, 18.x for Umbraco 18). The matching major-aligned `Umbraco.AI` line is pulled automatically.
+- **Umbraco 17, 18 or 19** — install the package version matching your Umbraco major (17.x for Umbraco 17, 18.x for Umbraco 18, 19.x for Umbraco 19). The matching major-aligned `Umbraco.AI` line is pulled automatically.
 - **Umbraco.Community.SchemeWeaver** at the same version as this package.
 - An **Umbraco.AI chat provider** of your choice (e.g. `Umbraco.AI.Anthropic` or `Umbraco.AI.OpenAI`) with a configured connection, a chat profile (set Max Tokens), and a **Default Chat Profile** selected in the AI section's settings.
 

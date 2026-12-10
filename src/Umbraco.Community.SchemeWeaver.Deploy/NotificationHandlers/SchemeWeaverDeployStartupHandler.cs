@@ -46,7 +46,11 @@ public class SchemeWeaverDeployStartupHandler : INotificationAsyncHandler<Umbrac
                 return Task.CompletedTask;
             }
 
+#if !UMBRACO19
+            // On Deploy 19 the entity type is contributed via DeployEntityTypesOptions in
+            // SchemeWeaverDeployComposer instead; this handler only reports a missing Deploy.
             diskEntityService.RegisterDiskEntityType(SchemeWeaverDeployConstants.MappingUdiEntityType);
+#endif
         }
         catch (Exception ex)
         {

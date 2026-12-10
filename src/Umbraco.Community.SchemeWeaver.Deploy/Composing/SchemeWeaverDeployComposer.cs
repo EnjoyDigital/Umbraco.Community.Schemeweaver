@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
@@ -28,6 +29,19 @@ public class SchemeWeaverDeployComposer : IComposer
         // extraction; the type must be known before any .uda is read.
         UdiParser.RegisterUdiType(SchemeWeaverDeployConstants.MappingUdiEntityType, UdiType.GuidUdi);
 
+#if UMBRACO19
+        // Deploy 19 replaced IDiskEntityService.RegisterDiskEntityType with options that
+        // packages contribute from a composer. Configuring options is inert when the
+        // licensed Deploy package is absent (nothing ever reads them), so no soft-resolve
+        // is needed here; the startup handler still logs the "Deploy not installed" warning.
+        builder.Services.Configure<Umbraco.Deploy.Infrastructure.DeployEntityTypesOptions>(options =>
+        {
+            if (!options.DiskEntityTypes.Contains(SchemeWeaverDeployConstants.MappingUdiEntityType))
+            {
+                options.AddDiskEntityType(SchemeWeaverDeployConstants.MappingUdiEntityType);
+            }
+        });
+#endif
         builder.AddNotificationAsyncHandler<UmbracoApplicationStartingNotification, SchemeWeaverDeployStartupHandler>();
         builder.AddNotificationAsyncHandler<SchemaMappingSavedNotification, SchemaMappingDeployRefresherHandler>();
         builder.AddNotificationAsyncHandler<SchemaMappingDeletedNotification, SchemaMappingDeployRefresherHandler>();
