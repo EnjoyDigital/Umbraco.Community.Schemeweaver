@@ -24,6 +24,7 @@ on:
 permissions:
   contents: write  # needed to create the GitHub release
   packages: write  # needed to publish NuGet packages to GitHub Packages
+  id-token: write  # NuGet trusted publishing: GitHub OIDC token exchanged for a short-lived API key
 
 jobs:
   release:
@@ -129,14 +130,19 @@ jobs:
           name: nuget-package-umbraco${{ matrix.umbraco }}
           path: ./artifacts/*.nupkg
 
+      # Trusted publishing (nuget.org policy: this repo + release.yml). The OIDC token is
+      # exchanged for a temporary API key valid for one hour, so log in right before pushing.
+      # No long-lived NUGET_API_KEY secret is needed any more.
+      - name: NuGet login (OIDC → temporary API key)
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: oliverpicton
+
       - name: Push to NuGet.org
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
-          if [ -z "$NUGET_API_KEY" ]; then
-            echo "::error::NUGET_API_KEY secret is not set. Add it in Settings → Secrets and variables → Actions before releasing."
-            exit 1
-          fi
           dotnet nuget push ./artifacts/*.nupkg \
             --api-key "$NUGET_API_KEY" \
             --source https://api.nuget.org/v3/index.json \
