@@ -132,17 +132,22 @@ jobs:
 
       # Trusted publishing (nuget.org policy: this repo + release.yml). The OIDC token is
       # exchanged for a temporary API key valid for one hour, so log in right before pushing.
-      # No long-lived NUGET_API_KEY secret is needed any more.
+      # Falls back to the long-lived NUGET_API_KEY secret if the OIDC exchange fails.
       - name: NuGet login (OIDC → temporary API key)
         uses: NuGet/login@v1
         id: nuget-login
+        continue-on-error: true
         with:
           user: oliverpicton
 
       - name: Push to NuGet.org
         env:
-          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY || secrets.NUGET_API_KEY }}
         run: |
+          if [ -z "$NUGET_API_KEY" ]; then
+            echo "::error::Neither trusted publishing nor the NUGET_API_KEY secret produced an API key."
+            exit 1
+          fi
           dotnet nuget push ./artifacts/*.nupkg \
             --api-key "$NUGET_API_KEY" \
             --source https://api.nuget.org/v3/index.json \
