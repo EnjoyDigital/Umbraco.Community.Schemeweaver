@@ -13,7 +13,7 @@ internal static class SystemPrompts
         - Consider the property names, editor types, and descriptions to determine content purpose
         - Prefer specific types over generic ones (e.g., BlogPosting over Article if properties suggest a blog)
         - Common Umbraco editors: Umbraco.TextBox (short text), Umbraco.RichText (rich text),
-          Umbraco.MediaPicker3 (images/media), Umbraco.ContentPicker (content references),
+          Umbraco.MediaPicker3 / Umbraco.MediaPicker.Single (images/media), Umbraco.ContentPicker (content references),
           Umbraco.BlockList/Umbraco.BlockGrid (structured blocks), Umbraco.DateTime (dates),
           Umbraco.Tags (tags/keywords), Umbraco.TrueFalse (boolean)
         - When a property lists a "value schema" (a JSON Schema), prefer it over the editor alias: it

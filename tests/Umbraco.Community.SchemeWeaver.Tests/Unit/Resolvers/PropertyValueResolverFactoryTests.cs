@@ -260,4 +260,45 @@ public class PropertyValueResolverFactoryTests
         public int Priority => 20;
         public object? Resolve(PropertyResolverContext context) => null;
     }
+
+    // Umbraco 19 splits several editors into single/multiple variants and migrates existing
+    // data types onto the new aliases; each must resolve through its pre-19 family's resolver.
+    [Theory]
+    [InlineData("Umbraco.MediaPicker.Single", typeof(MediaPickerResolver))]
+    [InlineData("Umbraco.MultipleMediaPicker", typeof(MediaPickerResolver))]
+    [InlineData("Umbraco.DropDown.Single", typeof(DropdownListResolver))]
+    [InlineData("Umbraco.UrlPicker.Single", typeof(MultiUrlPickerResolver))]
+    [InlineData("Umbraco.Label.DateTime", typeof(DefaultPropertyValueResolver))]
+    public void GetResolver_Umbraco19VariantAlias_ResolvesThroughFamily(string alias, Type expected)
+    {
+        var resolvers = new IPropertyValueResolver[]
+        {
+            new DefaultPropertyValueResolver(),
+            new MediaPickerResolver(NullLogger<MediaPickerResolver>.Instance, Substitute.For<IPublishedUrlProvider>()),
+            new DropdownListResolver(),
+            new MultiUrlPickerResolver(),
+        };
+        var factory = new PropertyValueResolverFactory(resolvers);
+
+        factory.GetResolver(alias).Should().BeOfType(expected);
+    }
+
+    [Theory]
+    [InlineData("Umbraco.MediaPicker.Single", "Umbraco.MediaPicker3")]
+    [InlineData("Umbraco.DocumentPicker.Multiple", "Umbraco.MultiNodeTreePicker")]
+    [InlineData("Umbraco.Label.Integer", "Umbraco.Label")]
+    [InlineData("Umbraco.MediaPicker3", "Umbraco.MediaPicker3")]
+    [InlineData("Umbraco.TextBox", "Umbraco.TextBox")]
+    [InlineData(null, null)]
+    public void CanonicalEditorAlias_FoldsUmbraco19VariantsOnly(string? alias, string? expected)
+    {
+        SchemeWeaverConstants.PropertyEditors.CanonicalEditorAlias(alias).Should().Be(expected);
+    }
+
+    [Fact]
+    public void SharedAliasSets_IncludeUmbraco19PickerVariants()
+    {
+        SchemeWeaverConstants.PropertyEditors.MediaPickerAliases.Should().Contain("Umbraco.MediaPicker.Single");
+        SchemeWeaverConstants.PropertyEditors.ContentPickerAliases.Should().Contain("Umbraco.DocumentPicker.Multiple");
+    }
 }

@@ -785,6 +785,7 @@ public class SchemaAutoMapper : ISchemaAutoMapper
 
         var accepted = schemaProp.AcceptedTypes ?? [];
         var propertyType = schemaProp.PropertyType ?? string.Empty;
+        editorAlias = SchemeWeaverConstants.PropertyEditors.CanonicalEditorAlias(editorAlias) ?? editorAlias;
 
         // The rules are mutually exclusive by editor family, and the boost is a flat +15 (never
         // cumulative), so evaluating them as `Any` is equivalent to the old if/else-if chain.

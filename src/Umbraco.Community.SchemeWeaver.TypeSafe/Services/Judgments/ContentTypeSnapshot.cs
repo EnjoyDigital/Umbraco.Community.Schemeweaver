@@ -424,7 +424,7 @@ internal sealed class ContentTypeSnapshot
                 if (Editors.BlockEditorAliases.Contains(editor)
                     || Editors.MediaPickerAliases.Contains(editor)
                     || Editors.ContentPickerAliases.Contains(editor)
-                    || string.Equals(editor, "Umbraco.Label", StringComparison.OrdinalIgnoreCase))
+                    || string.Equals(Editors.CanonicalEditorAlias(editor), "Umbraco.Label", StringComparison.OrdinalIgnoreCase))
                     continue;
 
                 // A culture-variant property has no invariant value: read the first published

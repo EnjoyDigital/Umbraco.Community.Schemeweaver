@@ -39,8 +39,16 @@ public class PropertyValueResolverFactory : IPropertyValueResolverFactory
         if (string.IsNullOrEmpty(editorAlias))
             return _defaultResolver;
 
-        return _resolversByAlias.TryGetValue(editorAlias, out var resolver)
-            ? resolver
+        if (_resolversByAlias.TryGetValue(editorAlias, out var resolver))
+            return resolver;
+
+        // Umbraco 19 variant aliases (Umbraco.MediaPicker.Single, Umbraco.DropDown.Single, ...)
+        // resolve through their pre-19 family's resolver.
+        var family = SchemeWeaverConstants.PropertyEditors.CanonicalEditorAlias(editorAlias);
+        return family is not null
+               && !string.Equals(family, editorAlias, StringComparison.OrdinalIgnoreCase)
+               && _resolversByAlias.TryGetValue(family, out var familyResolver)
+            ? familyResolver
             : _defaultResolver;
     }
 }
