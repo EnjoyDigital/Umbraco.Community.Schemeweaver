@@ -21,7 +21,7 @@
     "@types/node": "^22.20.8",
     "@umbraco-cms/backoffice": "18.0.0",
     "typescript": "^5.9.3",
-    "vite": "^8.4.2"
+    "vite": "^8.4.4"
   },
   "overrides": {
     "monaco-editor": {
